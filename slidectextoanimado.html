@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="estilo.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="meuslide">
+        <ul class="slide">
+            <li class="slides"><span class="texto1">Slide 1</span></li>
+            <li class="slides"><span class="texto1">Slide 2</span></li>
+            <li class="slides"><span class="texto1">Slide 3</span></li>
+            <li class="slides"><span class="texto1">Slide 4</span></li>
+        </ul>
+    </div>
+    <script>
+        const meuslide = document.querySelector(".slide");
+        const slide = document.querySelectorAll(".slides");
+        const texto = document.querySelectorAll(".texto1");
+        console.log(texto)
+        const slidesimg = ["slide0.jpg","slide1.jpg","slide2.jpg","slide3.jpg"];
+        let ind = 0;
+        for(let i = 0; i < slide.length; i++){
+            slide[i].style.cssText = "display: none; height:450px;width:100%;";
+            
+        }
+            setInterval(()=>{
+                if(ind > -1){
+                    
+                    slide[ind].classList.add("ativo");
+                    if(slide[ind].classList.contains("ativo") === true){
+                    slide[ind].style.display = "block";
+            slide[ind].style.background = `url(${slidesimg[ind]})`;  
+            texto[0].style.animation = "aparecer 4s"; 
+            texto[1].style.animation = "rodar 4s"; 
+            texto[2].style.animation = "deslizar 4s"; 
+            texto[3].style.animation = "esqdrt 4s"; 
+        }
+            }
+            
+        if(ind === 0){
+slide[3].classList.remove("ativo");
+slide[3].style.cssText = "display: none!important; height:450px;width:100%;";
+        }else{
+            let indexxxx = ind - 1;
+                    
+            slide[indexxxx].style.cssText = "display: none!important; height:450px;width:100%";
+        }
+                ind++
+                
+                if(ind === slide.length){
+                    ind = 0
+                }
+        }, 3500)
+    </script>
+    <style>
+       
+        .texto1{
+            display: block;
+            font-size: 3em;
+            text-align: center;
+            padding: 170px 0 0 0;
+        }
+        @keyframes aparecer {
+            0%{opacity: 0;font-size: 3em;color:black}
+            100%{opacity: 1;font-size: 5em;color: goldenrod;}
+            
+        }
+        @keyframes rodar {
+            0%{opacity: 0;transform: rotate(0deg);color:black}
+            100%{opacity: 1;transform: rotate(350deg);color: goldenrod;}
+            
+        }
+        @keyframes deslizar {
+            0%{opacity: 0;position:absolute;left:0;color:black}
+            100%{opacity: 1;position:absolute;left:80%;color: goldenrod;}
+            
+        }
+        @keyframes esqdrt {
+            0%{opacity: 0;position:absolute;right:0;color:black}
+            100%{opacity: 1;position:absolute;right:80%;text-align: right;color: goldenrod;}
+            
+        }
+    </style>
+</body>
+</html>
