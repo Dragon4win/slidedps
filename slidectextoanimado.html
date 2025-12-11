@@ -9,7 +9,7 @@
 <body>
     <div id="meuslide">
         <ul class="slide">
-            <li class="slides"><span class="texto1">Slide 1</span></li>
+            <li class="slides"><span class="texto1"><a href="https://google.pt" target="_blank">Slide 1</a></span></li>
             <li class="slides"><span class="texto1">Slide 2</span></li>
             <li class="slides"><span class="texto1">Slide 3</span></li>
             <li class="slides"><span class="texto1">Slide 4</span></li>
@@ -20,7 +20,7 @@
         const slide = document.querySelectorAll(".slides");
         const texto = document.querySelectorAll(".texto1");
         console.log(texto)
-        const slidesimg = ["slide0.jpg","slide1.jpg","slide2.jpg","slide3.jpg"];
+        const slidesimg = ["parede.jpg","parede1.jpg","parede2.jpg","parede0.jpg"];
         let ind = 0;
         for(let i = 0; i < slide.length; i++){
             slide[i].style.cssText = "display: none; height:450px;width:100%;";
@@ -56,7 +56,14 @@ slide[3].style.cssText = "display: none!important; height:450px;width:100%;";
         }, 3500)
     </script>
     <style>
-       
+        ul{
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+       .slides{
+        background-size: 100%;
+       }
         .texto1{
             display: block;
             font-size: 3em;
